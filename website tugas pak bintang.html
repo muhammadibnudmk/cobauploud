@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArsitekPro - Bangun Rumah Lebih Mudah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* Features Section */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            background-color: var(--secondary);
+            color: white;
+            font-size: 40px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .feature-content {
+            padding: 30px;
+        }
+        
+        .feature-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Estimator Section */
+        .estimator {
+            background-color: var(--light);
+        }
+        
+        .estimator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .estimator-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .estimator-result {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .result-total {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--secondary);
+        }
+        
+        /* Architects Section */
+        .architects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .architect-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .architect-img {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .architect-info {
+            padding: 20px;
+        }
+        
+        .architect-info h3 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .architect-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .architect-rating {
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+        
+        /* Design Generator */
+        .design-generator {
+            background-color: var(--light);
+        }
+        
+        .design-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .design-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .design-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .design-img {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .design-info {
+            padding: 20px;
+        }
+        
+        .design-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .testimonials .section-title h2 {
+            color: white;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bbb;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .estimator-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-drafting-compass"></i>
+                    <span>ArsitekPro</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#estimator">Estimator</a></li>
+                    <li><a href="#konsultasi">Konsultasi</a></li>
+                    <li><a href="#desain">Desain Cepat</a></li>
+                    <li><a href="#inspirasi">Inspirasi</a></li>
+                </ul>
+                <a href="#konsultasi" class="btn">Konsultasi Sekarang</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Bangun Rumah Impian Lebih Mudah</h1>
+            <p>Dapatkan estimasi biaya akurat, konsultasi dengan arsitek profesional, dan konsep desain yang sesuai dengan keinginan Anda.</p>
+            <div class="hero-buttons">
+                <a href="#estimator" class="btn">Hitung Biaya Sekarang</a>
+                <a href="#konsultasi" class="btn btn-accent">Konsultasi dengan Arsitek</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Lengkap untuk Proyek Anda</h2>
+                <p>Kami menyediakan solusi lengkap untuk membantu mewujudkan rumah impian Anda</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Estimator Anggaran Otomatis</h3>
+                        <p>Hitung estimasi biaya pembangunan rumah secara real-time dengan rincian lengkap struktur, finishing, furniture, dan MEP.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Konsultasi Arsitek Online</h3>
+                        <p>Konsultasi langsung dengan arsitek profesional melalui chat, voice, atau video call sesuai jadwal Anda.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Desain Cepat</h3>
+                        <p>Dapatkan 3-5 konsep visual rumah berdasarkan preferensi Anda dalam hitungan menit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estimator Section -->
+    <section class="section estimator" id="estimator">
+        <div class="container">
+            <div class="section-title">
+                <h2>Estimator Anggaran Otomatis</h2>
+                <p>Dapatkan perkiraan biaya pembangunan rumah Anda secara real-time</p>
+            </div>
+            <div class="estimator-container">
+                <div class="estimator-form">
+                    <h3>Informasi Proyek</h3>
+                    <div class="form-group">
+                        <label for="house-type">Jenis Rumah</label>
+                        <select id="house-type" class="form-control">
+                            <option value="">Pilih Jenis Rumah</option>
+                            <option value="minimalis">Minimalis</option>
+                            <option value="modern">Modern</option>
+                            <option value="klasik">Klasik</option>
+                            <option value="tradisional">Tradisional</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">Luas Bangunan (m²)</label>
+                        <input type="number" id="area" class="form-control" placeholder="Contoh: 60">
+                    </div>
+                    <div class="form-group">
+                        <label for="material">Tipe Material</label>
+                        <select id="material" class="form-control">
+                            <option value="">Pilih Tipe Material</option>
+                            <option value="standard">Standard</option>
+                            <option value="medium">Medium</option>
+                            <option value="premium">Premium</option>
+                            <option value="luxury">Luxury</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="floors">Jumlah Lantai</label>
+                        <select id="floors" class="form-control">
+                            <option value="1">1 Lantai</option>
+                            <option value="2">2 Lantai</option>
+                            <option value="3">3 Lantai</option>
+                        </select>
+                    </div>
+                    <button class="btn" id="calculate-btn">Hitung Estimasi</button>
+                </div>
+                <div class="estimator-result">
+                    <h3>Rincian Biaya</h3>
+                    <div class="result-item">
+                        <span>Struktur Bangunan</span>
+                        <span id="structure-cost">Rp 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Finishing</span>
+                        <span id="finishing-cost">Rp 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Furniture</span>
+                        <span id="furniture-cost">Rp 0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>MEP (Mekanikal, Elektrikal, Plumbing)</span>
+                        <span id="mep-cost">Rp 0</span>
+                    </div>
+                    <div class="result-total">
+                        <span>Total Estimasi Biaya</span>
+                        <span id="total-cost">Rp 0</span>
+                    </div>
+                    <p style="margin-top: 20px; font-size: 14px; color: #666;">* Estimasi ini adalah perkiraan awal. Biaya aktual dapat berbeda tergantung kondisi lapangan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Konsultasi Section -->
+    <section class="section" id="konsultasi">
+        <div class="container">
+            <div class="section-title">
+                <h2>Konsultasi dengan Arsitek Profesional</h2>
+                <p>Pilih arsitek sesuai dengan budget dan gaya yang Anda inginkan</p>
+            </div>
+            <div class="architects-grid">
+                <div class="architect-card">
+                    <div class="architect-img" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="architect-info">
+                        <h3>Budi Santoso</h3>
+                        <p>Spesialis Rumah Minimalis</p>
+                        <div class="architect-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <a href="#" class="btn">Pilih Arsitek</a>
+                    </div>
+                </div>
+                <div class="architect-card">
+                    <div class="architect-img" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="architect-info">
+                        <h3>Sari Dewi</h3>
+                        <p>Spesialis Desain Modern</p>
+                        <div class="architect-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <a href="#" class="btn">Pilih Arsitek</a>
+                    </div>
+                </div>
+                <div class="architect-card">
+                    <div class="architect-img" style="background-image: url('https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                    <div class="architect-info">
+                        <h3>Agus Wijaya</h3>
+                        <p>Spesialis Rumah Tradisional</p>
+                        <div class="architect-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <a href="#" class="btn">Pilih Arsitek</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Generator Section -->
+    <section class="section design-generator" id="desain">
+        <div class="container">
+            <div class="section-title">
+                <h2>Generator Desain Cepat</h2>
+                <p>Dapatkan 3-5 konsep visual rumah berdasarkan preferensi Anda</p>
+            </div>
+            <div class="design-form">
+                <h3>Preferensi Desain</h3>
+                <div class="form-group">
+                    <label for="style">Gaya Rumah</label>
+                    <select id="style" class="form-control">
+                        <option value="">Pilih Gaya Rumah</option>
+                        <option value="minimalis">Minimalis</option>
+                        <option value="modern">Modern</option>
+                        <option value="scandinavian">Scandinavian</option>
+                        <option value="industrial">Industrial</option>
+                        <option value="klasik">Klasik</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rooms">Jumlah Kamar Tidur</label>
+                    <select id="rooms" class="form-control">
+                        <option value="1">1 Kamar</option>
+                        <option value="2">2 Kamar</option>
+                        <option value="3">3 Kamar</option>
+                        <option value="4">4 Kamar</option>
+                        <option value="5">5+ Kamar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="color">Warna Favorit</label>
+                    <select id="color" class="form-control">
+                        <option value="">Pilih Warna Dominan</option>
+                        <option value="netral">Netral (Putih, Abu, Krem)</option>
+                        <option value="hangat">Hangat (Coklat, Kayu, Krim)</option>
+                        <option value="cerah">Cerah (Biru, Hijau, Pastel)</option>
+                        <option value="berani">Berani (Merah, Kuning, Hitam)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fitur Khusus</label>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" name="features" value="home-office"> Ruang Kerja
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" name="features" value="mushola"> Mushola
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" name="features" value="garden"> Taman
+                        </label>
+                        <label style="display: flex; align-items: center;">
+                            <input type="checkbox" name="features" value="garage"> Garasi
+                        </label>
+                    </div>
+                </div>
+                <button class="btn" id="generate-design">Generate Desain</button>
+            </div>
+            <div class="design-results" id="design-results">
+                <!-- Hasil desain akan muncul di sini -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Kata Klien Kami</h2>
+                <p>Pengalaman nyata dari klien yang telah menggunakan layanan kami</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Estimator biaya sangat membantu saya dalam merencanakan anggaran. Hasil akhir sesuai dengan estimasi awal, tidak ada biaya tambahan yang mengejutkan."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img"></div>
+                        <div>
+                            <h4>Rina Wijaya</h4>
+                            <p>Jakarta</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Konsultasi dengan arsitek sangat mudah dan fleksibel. Saya bisa konsultasi via video call setelah pulang kerja. Hasil desainnya juga sesuai ekspektasi."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img"></div>
+                        <div>
+                            <h4>Andi Pratama</h4>
+                            <p>Bandung</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Generator desain cepat membantu saya mendapatkan gambaran rumah yang saya inginkan sebelum konsultasi dengan arsitek. Proses diskusi jadi lebih efektif."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img"></div>
+                        <div>
+                            <h4>Dewi Lestari</h4>
+                            <p>Surabaya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ArsitekPro</h3>
+                    <p>Platform lengkap untuk membantu Anda mewujudkan rumah impian dengan mudah dan terjangkau.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#estimator">Estimator Biaya</a></li>
+                        <li><a href="#konsultasi">Konsultasi Arsitek</a></li>
+                        <li><a href="#desain">Generator Desain</a></li>
+                        <li><a href="#inspirasi">Inspirasi Desain</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Arsitek No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
+                        <li><i class="fas fa-envelope"></i> info@arsitekpro.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ikuti Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ArsitekPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Estimator Biaya
+        document.getElementById('calculate-btn').addEventListener('click', function() {
+            const area = parseFloat(document.getElementById('area').value) || 0;
+            const material = document.getElementById('material').value;
+            const floors = parseInt(document.getElementById('floors').value) || 1;
+            
+            if (area === 0 || material === '') {
+                alert('Harap isi semua field dengan benar');
+                return;
+            }
+            
+            // Harga per m² berdasarkan material
+            let basePrice = 0;
+            switch(material) {
+                case 'standard':
+                    basePrice = 3000000;
+                    break;
+                case 'medium':
+                    basePrice = 4500000;
+                    break;
+                case 'premium':
+                    basePrice = 6000000;
+                    break;
+                case 'luxury':
+                    basePrice = 8500000;
+                    break;
+            }
+            
+            // Faktor jumlah lantai
+            const floorFactor = floors > 1 ? 1 + (floors - 1) * 0.7 : 1;
+            
+            // Perhitungan biaya
+            const structureCost = area * basePrice * 0.4 * floorFactor;
+            const finishingCost = area * basePrice * 0.3;
+            const furnitureCost = area * basePrice * 0.2;
+            const mepCost = area * basePrice * 0.1;
+            const totalCost = structureCost + finishingCost + furnitureCost + mepCost;
+            
+            // Format angka ke Rupiah
+            const formatter = new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            });
+            
+            // Update tampilan
+            document.getElementById('structure-cost').textContent = formatter.format(structureCost);
+            document.getElementById('finishing-cost').textContent = formatter.format(finishingCost);
+            document.getElementById('furniture-cost').textContent = formatter.format(furnitureCost);
+            document.getElementById('mep-cost').textContent = formatter.format(mepCost);
+            document.getElementById('total-cost').textContent = formatter.format(totalCost);
+        });
+        
+        // Generator Desain
+        document.getElementById('generate-design').addEventListener('click', function() {
+            const style = document.getElementById('style').value;
+            const rooms = document.getElementById('rooms').value;
+            const color = document.getElementById('color').value;
+            
+            if (style === '' || color === '') {
+                alert('Harap pilih gaya rumah dan warna favorit');
+                return;
+            }
+            
+            const designResults = document.getElementById('design-results');
+            designResults.innerHTML = '';
+            
+            // Generate 3 konsep desain
+            for (let i = 1; i <= 3; i++) {
+                const designCard = document.createElement('div');
+                designCard.className = 'design-card';
+                
+                // Gambar placeholder berdasarkan gaya
+                let imageUrl = '';
+                switch(style) {
+                    case 'minimalis':
+                        imageUrl = 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                        break;
+                    case 'modern':
+                        imageUrl = 'https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                        break;
+                    case 'scandinavian':
+                        imageUrl = 'https://images.unsplash.com/photo-1554995207-c18c203602cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                        break;
+                    case 'industrial':
+                        imageUrl = 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                        break;
+                    case 'klasik':
+                        imageUrl = 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                        break;
+                    default:
+                        imageUrl = 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                }
+                
+                designCard.innerHTML = `
+                    <div class="design-img" style="background-image: url('${imageUrl}');"></div>
+                    <div class="design-info">
+                        <h3>Konsep ${i}: ${style.charAt(0).toUpperCase() + style.slice(1)}</h3>
+                        <p>Rumah ${style} dengan ${rooms} kamar tidur dan dominan warna ${color}. Desain ini mengoptimalkan ruang dan pencahayaan alami.</p>
+                    </div>
+                `;
+                
+                designResults.appendChild(designCard);
+            }
+        });
+    </script>
+</body>
+</html>
